@@ -65,7 +65,13 @@ public class DistanceIndicator : MonoBehaviour
         GameObject textGo = new GameObject("DistanceText");
         textGo.transform.SetParent(transform);
         _textMesh = textGo.AddComponent<TextMeshPro>();
-        _textMesh.font = Resources.FindObjectsOfTypeAll<TMP_FontAsset>().First(f => f.name == "ComicHelvetic_Heavy Shadow");
+        TMP_FontAsset font = Resources.FindObjectsOfTypeAll<TMP_FontAsset>()
+                                 .FirstOrDefault(f => f.name == "ComicHelvetic_Heavy Shadow")
+                             ?? TMP_Settings.defaultFontAsset;
+        if (font)
+        {
+            _textMesh.font = font;
+        }
         // _textMesh.fontSize = 28;
         // _textMesh.color = Color.white;
         // _textMesh.alignment = TextAlignmentOptions.Center;
